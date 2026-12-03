@@ -1,0 +1,48 @@
+/* ============ QuickNote — Niveau 1 : popup rapide ============
+   Le même popup affiche deux niveaux : la vue rapide (défaut) et,
+   agrandi, la gestion intermédiaire intégrée (niveau 2). */
+body.popup { width: 380px; height: 460px; overflow: hidden; display: flex; flex-direction: column; }
+
+/* Mode « Plus d'options » : le popup Brave s'agrandit (limites Chromium : 800×600). */
+body.popup.mode-manager { width: 720px; height: 560px; }
+#managerView { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#managerView.hidden { display: none; }
+
+.pp-header {
+  height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px 0 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.pp-header .brand { font-size: 1.25rem; opacity: .92; flex: none; }
+.pp-header .brand .logo { width: 24px; height: 24px; }
+.pp-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.pp-header #backBtn { flex: none; }
+.pp-header #openDashBtn { flex: none; }
+
+.pp-main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+.pp-category {
+  flex: none; display: flex; align-items: center; gap: 9px;
+  padding: 11px 16px 0; color: var(--muted); font-size: 1.1rem;
+}
+.pp-category select { width: auto; min-width: 114px; max-width: 230px; padding-block: 4px; }
+
+.pp-draft {
+  flex: 1; width: 100%; border: 0; outline: 0; resize: none;
+  background: transparent; color: var(--text);
+  padding: 16px 18px 10px; font-size: 1.5rem; line-height: 1.75;
+}
+.pp-draft::placeholder { color: var(--muted); opacity: .55; }
+
+.pp-footer {
+  flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--panel2);
+}
+.pp-stats { font-size: 0.95rem; color: var(--muted); white-space: nowrap; }
+.pp-footer .btn { min-width: 108px; }
+.pp-footer .btn.primary { flex: none; }
+
+#menu { top: 46px; right: 12px; }
+.menu .fmt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px 6px 6px; }
+.menu .fmt-grid button { width: auto; justify-content: center; padding: 7px 6px; font-size: 1.05rem; }
+

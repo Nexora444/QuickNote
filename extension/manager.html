@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/quicknote.svg">
+<title>QuickNote — Gestion</title>
+<link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="quicknote.css">
+<link rel="stylesheet" href="manager.css">
+</head>
+<body class="manager" data-theme="dark">
+
+<header class="mg-header">
+  <div class="brand"><img class="logo" src="icons/quicknote.svg" alt="" width="26" height="26"><span>QuickNote</span><small>GESTION</small></div>
+  <div class="mg-actions">
+    <button id="themeBtn" class="icon-btn" data-theme-icon title="Changer de thème" aria-label="Changer de thème"></button>
+    <button id="openDashBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#dashboard"></use></svg> Tableau de bord</button>
+  </div>
+</header>
+
+<div class="mg-body">
+  <!-- Colonne gauche : catégories + notes -->
+  <aside class="mg-side">
+    <section class="mg-cats">
+      <div class="mg-sec-head"><span>CATÉGORIES</span><button id="addCatBtn" class="qn-add-category" title="Nouvelle catégorie"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#plus"></use></svg> Ajouter</button></div>
+      <div id="catList" class="mg-cat-list"></div>
+    </section>
+    <section class="mg-notes">
+      <div class="mg-tools">
+        <div class="mg-search">
+          <svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#search"></use></svg>
+          <input id="searchInput" class="field" placeholder="Rechercher…" autocomplete="off">
+        </div>
+        <div class="mg-row2">
+          <select id="sortSelect" class="field"></select>
+          <button id="newNoteBtn" class="btn small primary mg-new"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#plus"></use></svg> Note</button>
+        </div>
+      </div>
+      <div id="noteList" class="mg-list"></div>
+    </section>
+  </aside>
+
+  <!-- Éditeur -->
+  <main class="mg-editor" id="editorPane">
+    <div class="mg-ed-head">
+      <div class="crumbs" id="crumbs">Sélectionne une note</div>
+      <div class="mg-ed-actions">
+        <select id="oneFormat" class="field">
+          <option value="txt">TXT</option><option value="md">Markdown</option>
+          <option value="html">HTML</option><option value="rtf">RTF</option>
+          <option value="json">JSON</option><option value="xml">XML</option>
+          <option value="pdf">PDF</option>
+        </select>
+        <button id="exportBtn" class="btn small">Exporter</button>
+        <button id="dupBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#duplicate"></use></svg> Dupliquer</button>
+        <button id="delBtn" class="btn small danger"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#trash"></use></svg> Supprimer</button>
+      </div>
+    </div>
+
+    <input id="edTitle" class="mg-title" placeholder="Titre de la note" maxlength="160" autocomplete="off">
+    <div class="mg-meta">
+      <label hidden>Catégorie <select id="edCat" class="field qn-select"></select></label>
+      <label>Couleur <select id="edColor" class="field"></select></label>
+      <button id="pinBtn" class="pin-btn"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#pin"></use></svg> Épingler</button>
+      <span class="dates" id="edDates"></span>
+    </div>
+    <div id="richEditor" class="qn-rich" hidden></div>
+    <div id="richToolbar" class="qn-toolbar" role="toolbar" aria-label="Mise en forme" hidden></div>
+    <footer class="mg-ed-foot">
+      <span id="edStats">0 mot · 0 caractère</span>
+    </footer>
+  </main>
+</div>
+
+<script type="module" src="manager.js"></script>
+</body>
+</html>

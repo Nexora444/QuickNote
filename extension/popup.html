@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/quicknote.svg">
+<title>QuickNote</title>
+<link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="quicknote.css">
+<link rel="stylesheet" href="manager.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup" data-theme="dark">
+
+<header class="pp-header">
+  <button id="backBtn" class="icon-btn hidden" title="Retour au brouillon" aria-label="Retour au brouillon">
+    <svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#back"></use></svg>
+  </button>
+  <div class="brand"><img class="logo" src="icons/quicknote.svg" alt="" width="26" height="26"><span>QuickNote</span></div>
+  <div class="pp-actions">
+    <button id="openDashBtn" class="btn small hidden"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#dashboard"></use></svg> Tableau de bord</button>
+    <button id="themeBtn" class="icon-btn" data-theme-icon title="Changer de thème" aria-label="Changer de thème"></button>
+    <button id="menuBtn" class="icon-btn" title="Options" aria-label="Options">
+      <svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#menu"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div id="menu" class="menu hidden">
+  <div class="menu-caption">BROUILLON</div>
+  <button id="mExportDraft"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg> Exporter le brouillon…</button>
+  <div id="draftFormats" class="fmt-grid hidden">
+    <button data-fmt="txt">TXT</button><button data-fmt="md">Markdown</button>
+    <button data-fmt="html">HTML</button><button data-fmt="rtf">RTF</button>
+    <button data-fmt="json">JSON</button><button data-fmt="xml">XML</button>
+    <button data-fmt="pdf">PDF</button>
+  </div>
+  <button id="mClearDraft" class="danger"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#trash"></use></svg> Effacer le brouillon</button>
+  <hr>
+  <div class="menu-caption">GÉNÉRAL</div>
+  <button id="mManager"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#manager"></use></svg> Gestionnaire</button>
+  <button id="mDashboard"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#dashboard"></use></svg> Tableau de bord</button>
+  <button id="mSettings"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#settings"></use></svg> Paramètres</button>
+  <hr>
+  <button id="mAbout"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#info"></use></svg> À propos de QuickNote</button>
+</div>
+
+<!-- Niveau 1 : vue rapide (brouillon) -->
+<main id="quickView" class="pp-main">
+  <div class="pp-category" hidden>
+    <label for="quickCategory">Catégorie</label>
+    <select id="quickCategory" class="field qn-select" disabled></select>
+  </div>
+  <textarea id="draft" class="pp-draft" placeholder="Écrire ici…" spellcheck="true" autofocus></textarea>
+  <footer class="pp-footer">
+    <button id="moreBtn" class="btn">Plus d'options</button>
+    <span id="draftStats" class="pp-stats"></span>
+    <button id="saveBtn" class="btn primary">Enregistrer</button>
+  </footer>
+</main>
+
+<!-- Niveau 2 : gestion intermédiaire — le même popup s'agrandit -->
+<section id="managerView" class="hidden" aria-label="Gestion intermédiaire">
+  <div class="mg-body">
+    <!-- Colonne gauche : catégories + notes -->
+    <aside class="mg-side">
+      <section class="mg-cats">
+        <div class="mg-sec-head"><span>CATÉGORIES</span><button id="addCatBtn" class="qn-add-category" title="Nouvelle catégorie"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#plus"></use></svg> Ajouter</button></div>
+        <div id="catList" class="mg-cat-list"></div>
+      </section>
+      <section class="mg-notes">
+        <div class="mg-tools">
+          <div class="mg-search">
+            <svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#search"></use></svg>
+            <input id="searchInput" class="field" placeholder="Rechercher…" autocomplete="off">
+          </div>
+          <div class="mg-row2">
+            <select id="sortSelect" class="field"></select>
+            <button id="newNoteBtn" class="btn small primary mg-new"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#plus"></use></svg> Note</button>
+          </div>
+        </div>
+        <div id="noteList" class="mg-list"></div>
+      </section>
+    </aside>
+
+    <!-- Éditeur -->
+    <main class="mg-editor" id="editorPane">
+      <div class="mg-ed-head">
+        <div class="crumbs" id="crumbs">Sélectionne une note</div>
+        <div class="mg-ed-actions">
+          <select id="oneFormat" class="field">
+            <option value="txt">TXT</option><option value="md">Markdown</option>
+            <option value="html">HTML</option><option value="rtf">RTF</option>
+            <option value="json">JSON</option><option value="xml">XML</option>
+            <option value="pdf">PDF</option>
+          </select>
+          <button id="exportBtn" class="btn small">Exporter</button>
+          <button id="dupBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#duplicate"></use></svg> Dupliquer</button>
+          <button id="delBtn" class="btn small danger"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#trash"></use></svg> Supprimer</button>
+        </div>
+      </div>
+
+      <input id="edTitle" class="mg-title" placeholder="Titre de la note" maxlength="160" autocomplete="off">
+      <div class="mg-meta">
+        <label hidden>Catégorie <select id="edCat" class="field qn-select"></select></label>
+        <label>Couleur <select id="edColor" class="field"></select></label>
+        <button id="pinBtn" class="pin-btn"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#pin"></use></svg> Épingler</button>
+        <span class="dates" id="edDates"></span>
+      </div>
+      <div id="richEditor" class="qn-rich" hidden></div>
+      <div id="richToolbar" class="qn-toolbar" role="toolbar" aria-label="Mise en forme" hidden></div>
+      <footer class="mg-ed-foot">
+        <span id="edStats">0 mot · 0 caractère</span>
+      </footer>
+    </main>
+  </div>
+</section>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

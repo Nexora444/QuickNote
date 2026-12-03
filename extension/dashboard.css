@@ -1,0 +1,114 @@
+/* ============ QuickNote — Niveau 3 : dashboard complet ============ */
+body.dashboard { min-height: 100vh; display: flex; flex-direction: column; }
+
+.db-header {
+  height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); gap: 12px;
+}
+.db-header .brand small { margin-left: 4px; }
+.db-search { position: relative; flex: 1; max-width: 420px; }
+.db-search svg { position: absolute; left: 11px; top: 50%; translate: 0 -50%; width: 14px; height: 14px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+.db-search input { padding-left: 32px; }
+.db-actions { display: flex; align-items: center; gap: 8px; }
+
+.db-body { flex: 1; display: grid; grid-template-columns: 216px minmax(280px, 380px) minmax(0, 1fr); min-height: 0; }
+
+/* --- Barre latérale --- */
+.db-side { border-right: 1px solid var(--line); background: var(--panel2); display: flex; flex-direction: column; min-height: 0; }
+.db-sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 15px 8px; font-size: 0.9rem; font-weight: 750; letter-spacing: 1.1px; color: var(--muted);
+}
+.db-sec-head button { border: 0; background: transparent; color: var(--accent-text); font-size: 1.5rem; line-height: 1; }
+.db-cats { overflow: auto; padding: 0 9px; }
+.db-cat {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  border: 0; background: transparent; border-radius: 8px;
+  padding: 9px 10px; font-size: 1.2rem; color: var(--muted); text-align: left; margin-bottom: 2px;
+}
+.db-cat:hover { background: var(--hover); color: var(--text); }
+.db-cat.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 650; }
+.db-cat .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-cat .ct { font-size: 1rem; opacity: .8; }
+.db-cat .edit { opacity: 0; border: 0; background: transparent; color: var(--muted); padding: 2px; }
+.db-cat:hover .edit { opacity: 1; }
+.db-cat .edit:hover { color: var(--text); }
+.db-cat .edit svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.db-side-foot { margin-top: auto; border-top: 1px solid var(--line); padding: 13px 16px; color: var(--muted); font-size: 1rem; display: flex; flex-direction: column; gap: 5px; }
+.db-side-foot .row { display: flex; align-items: center; gap: 7px; }
+.db-dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+/* --- Liste centrale --- */
+.db-list { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--panel2); }
+.db-list-head { flex: none; padding: 16px 15px 10px; border-bottom: 1px solid var(--line); }
+.db-list-head .ttl { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
+.db-list-head h1 { margin: 0; font-size: 1.6rem; letter-spacing: -.3px; }
+.db-list-head .n { font-size: 1rem; color: var(--muted); }
+.db-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.db-filters select, .db-filters .btn { padding: 6px 8px; font-size: 1.05rem; }
+.db-filters select { flex: 1 1 auto; min-width: 86px; }
+/* Le menu de tri garde la place nécessaire pour ses intitulés courts. */
+.db-filters #sortSelect { flex: 1 1 112px; min-width: 112px; }
+
+.db-bulk { flex: none; display: none; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 15px; border-bottom: 1px solid var(--line); background: var(--accent-soft); font-size: 1.05rem; }
+.db-bulk.show { display: flex; }
+.db-bulk select { padding: 5px 7px; font-size: 1rem; }
+.db-bulk .btn { padding: 5px 9px; font-size: 1rem; }
+.db-bulk .spacer { flex: 1; }
+
+.db-notes { flex: 1; overflow: auto; padding: 9px 10px 16px; }
+.db-note {
+  display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left;
+  border: 1px solid transparent; border-left: 2px solid var(--note-color, transparent);
+  background: transparent; border-radius: 9px; padding: 10px 10px; margin-bottom: 3px;
+}
+.db-note:hover { background: var(--hover); }
+.db-note.active { background: var(--accent-soft); border-color: var(--line); border-left-color: var(--note-color, var(--accent)); }
+.db-note input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent); }
+.db-note .tx { flex: 1; min-width: 0; }
+.db-note .t { display: flex; align-items: center; gap: 6px; font-size: 1.2rem; font-weight: 650; }
+.db-note .t .pin { color: var(--accent-text); font-size: 1rem; }
+.db-note .t span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-note .p { display: block; font-size: 1.1rem; color: var(--muted); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-note .m { display: flex; gap: 8px; font-size: 0.85rem; color: var(--muted); opacity: .75; margin-top: 4px; }
+
+/* --- Éditeur --- */
+.db-editor { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.db-ed-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.db-ed-head .crumbs { font-size: 1.1rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-ed-head .crumbs b { color: var(--text); }
+.db-ed-actions { display: flex; gap: 7px; flex: none; flex-wrap: wrap; max-width: 100%; }
+.db-ed-actions select { padding: 6px 8px; font-size: 1.05rem; }
+.db-ed-actions .btn { padding: 6px 10px; font-size: 1.05rem; }
+
+.db-title { flex: none; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 2.1rem; font-weight: 750; letter-spacing: -.5px; padding: 20px 26px 10px; }
+.db-title::placeholder { color: var(--muted); opacity: .55; }
+
+.db-meta { flex: none; display: flex; align-items: center; gap: 14px; padding: 0 26px 13px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.db-meta label { display: flex; align-items: center; gap: 7px; font-size: 1.05rem; color: var(--muted); }
+.db-meta select { padding: 6px 8px; font-size: 1.1rem; }
+.db-meta .pin-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 10px; font-size: 1.05rem; color: var(--muted); }
+.db-meta .pin-btn.on { color: var(--accent-text); background: var(--accent-soft); border-color: transparent; }
+.db-meta .dates { margin-left: auto; font-size: 0.95rem; color: var(--muted); opacity: .85; text-align: right; }
+
+
+.db-ed-foot { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 11px 20px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
+
+.db-empty { flex: 1; display: grid; place-items: center; color: var(--muted); font-size: 1.25rem; text-align: center; line-height: 1.9; padding: 30px; }
+.db-empty b { color: var(--text); }
+
+@media (max-width: 1020px) {
+  .db-body { grid-template-columns: 190px minmax(240px, 320px) minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .db-header { flex-wrap: wrap; height: auto; min-height: 52px; padding-block: 9px; }
+  .db-header .brand small { display: none; }
+  .db-search { min-width: 140px; }
+  .db-body { grid-template-columns: minmax(120px, 22%) minmax(175px, 30%) minmax(0, 1fr); }
+  .db-ed-head, .db-meta, .db-ed-actions, .db-filters { flex-wrap: wrap; }
+  .db-filters .btn { flex: 1 1 auto; }
+}

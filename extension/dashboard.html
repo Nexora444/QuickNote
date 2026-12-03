@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/quicknote.svg">
+<title>QuickNote — Tableau de bord</title>
+<link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="quicknote.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard" data-theme="dark">
+
+<header class="db-header">
+  <div class="brand"><img class="logo" src="icons/quicknote.svg" alt="" width="26" height="26"><span>QuickNote</span><small>TABLEAU DE BORD</small></div>
+  <div class="db-search">
+    <svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#search"></use></svg>
+    <input id="globalSearch" class="field" placeholder="Rechercher dans toutes les notes…" autocomplete="off">
+  </div>
+  <div class="db-actions">
+    <button id="themeBtn" class="icon-btn" data-theme-icon title="Changer de thème" aria-label="Changer de thème"></button>
+    <button id="importBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#upload"></use></svg> Importer</button>
+    <button id="exportBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg> Sauvegarder</button>
+    <button id="settingsBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#settings"></use></svg> Paramètres</button>
+    <button id="menuBtn" class="icon-btn" title="Menu" aria-label="Menu">
+      <svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#menu"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div id="menu" class="menu hidden" style="top:50px;right:16px;">
+  <div class="menu-caption">EXPORTER</div>
+  <button id="mBackup"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg> Exporter toutes les notes…</button>
+  <button id="mExportCat"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg> Catégorie affichée…</button>
+  <button id="mExportSel"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg> Notes sélectionnées…</button>
+  <hr>
+  <div class="menu-caption">GESTION</div>
+  <button id="mManager"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#manager"></use></svg> Ouvrir le gestionnaire</button>
+  <button id="mTrash"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#trash"></use></svg> Corbeille</button>
+  <button id="mRecovery"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#restore"></use></svg> Récupération des saisies</button>
+  <button id="mLegacy" hidden><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg> Exporter les données V5 d’origine</button>
+  <hr>
+  <button id="mAbout"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#info"></use></svg> À propos</button>
+</div>
+
+<input id="fileInput" type="file" accept=".qnbak,.json,.txt,.md,.markdown,.html,.htm,.rtf" hidden>
+
+<div class="db-body">
+  <!-- Barre latérale : catégories -->
+  <aside class="db-side">
+    <div class="db-sec-head"><span>CATÉGORIES</span><button id="addCatBtn" class="qn-add-category" title="Nouvelle catégorie"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#plus"></use></svg> Ajouter</button></div>
+    <div id="catList" class="db-cats"></div>
+    <div class="db-side-foot">
+      <div class="row"><span class="db-dot-ok"></span><span id="footStats">0 note · 0 catégorie</span></div>
+    </div>
+  </aside>
+
+  <!-- Liste des notes -->
+  <section class="db-list">
+    <div class="db-list-head">
+      <div class="ttl"><h1 id="listTitle">Toutes les notes</h1><span id="listCount" class="n"></span></div>
+      <div class="db-filters">
+        <select id="colorFilter" class="field">
+          <option value="">Couleur</option>
+        </select>
+        <select id="sortSelect" class="field"></select>
+        <button id="pinFilterBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#pin"></use></svg> Épinglées</button>
+        <button id="newNoteBtn" class="btn small primary"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#plus"></use></svg> Nouvelle note</button>
+      </div>
+    </div>
+    <div id="bulkBar" class="db-bulk">
+      <span id="bulkCount">0 sélectionnée(s)</span>
+      <span class="spacer"></span>
+      <select id="bulkFormat" class="field">
+        <option value="json">JSON</option><option value="txt">TXT</option>
+        <option value="md">Markdown</option><option value="html">HTML</option>
+        <option value="csv">CSV</option><option value="xml">XML</option>
+        <option value="rtf">RTF</option><option value="pdf">PDF</option><option value="qnbak">QNBAK</option>
+      </select>
+      <button id="bulkExportBtn" class="btn small">Exporter</button>
+      <button id="bulkDeleteBtn" class="btn small danger"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#trash"></use></svg> Supprimer</button>
+      <button id="bulkClearBtn" class="btn small ghost" aria-label="Effacer la sélection" title="Effacer la sélection"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#close"></use></svg></button>
+    </div>
+    <div id="noteList" class="db-notes"></div>
+  </section>
+
+  <!-- Éditeur -->
+  <main class="db-editor" id="editorPane">
+    <div class="db-ed-head">
+      <div class="crumbs" id="crumbs">Sélectionne une note pour l'afficher ici</div>
+      <div class="db-ed-actions">
+        <select id="oneFormat" class="field">
+          <option value="txt">TXT</option><option value="md">Markdown</option>
+          <option value="html">HTML</option><option value="rtf">RTF</option>
+          <option value="json">JSON</option><option value="xml">XML</option>
+          <option value="pdf">PDF</option>
+        </select>
+        <button id="exportOneBtn" class="btn small">Exporter la note</button>
+        <button id="dupBtn" class="btn small"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#duplicate"></use></svg> Dupliquer</button>
+        <button id="delBtn" class="btn small danger"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#trash"></use></svg> Supprimer</button>
+      </div>
+    </div>
+    <input id="edTitle" class="db-title" placeholder="Titre de la note" maxlength="160" autocomplete="off">
+    <div class="db-meta">
+      <label hidden>Catégorie <select id="edCat" class="field qn-select"></select></label>
+      <label>Couleur <select id="edColor" class="field"></select></label>
+      <button id="pinBtn" class="pin-btn"><svg class="qn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/interface.svg#pin"></use></svg> Épingler</button>
+      <span class="dates" id="edDates"></span>
+    </div>
+    <div id="richEditor" class="qn-rich" hidden></div>
+    <div id="richToolbar" class="qn-toolbar" role="toolbar" aria-label="Mise en forme" hidden></div>
+    <footer class="db-ed-foot">
+      <span id="edStats">0 mot · 0 caractère</span>
+    </footer>
+  </main>
+</div>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

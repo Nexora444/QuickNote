@@ -1,0 +1,209 @@
+/* ============================================================
+   QuickNote — Feuille commune (design system)
+   Partagée par popup (niveau 1), manager (niveau 2), dashboard (niveau 3)
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  --radius: 9px;
+  --radius-lg: 12px;
+}
+
+body[data-theme="dark"] {
+  --bg: #14161c;
+  --panel: #1c1f27;
+  --panel2: #181b22;
+  --panel3: #22252f;
+  --text: #e9ebf2;
+  --muted: #8e95a5;
+  --line: #2c303b;
+  --soft: #262a34;
+  --accent: #a99cff;
+  --accent-text: #c3b8ff;
+  --accent-soft: #2e2a48;
+  --accent-strong: #7a6ae8;   /* violet plein des boutons primaires */
+  --danger: #e0848e;
+  --danger-soft: #3a2730;
+  --field: #15181f;
+  --ok: #5fb98a;
+  --shadow: 0 16px 44px rgba(0,0,0,.5);
+  --hover: rgba(255,255,255,.035);
+  color-scheme: dark;
+}
+
+body[data-theme="light"] {
+  --bg: #f5f6fa;
+  --panel: #ffffff;
+  --panel2: #fafbfe;
+  --panel3: #f0f1f7;
+  --text: #232733;
+  --muted: #7d8291;
+  --line: #e5e7ef;
+  --soft: #eef0f6;
+  --accent: #6c5ce0;
+  --accent-text: #5a4bd1;
+  --accent-soft: #edeaff;
+  --accent-strong: #6c5ce0;   /* violet plein des boutons primaires */
+  --danger: #c2525f;
+  --danger-soft: #f9e7ea;
+  --field: #ffffff;
+  --ok: #2f9e6b;
+  --shadow: 0 16px 44px rgba(35,42,64,.16);
+  --hover: rgba(20,24,40,.04);
+  color-scheme: light;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-size: 1.3rem;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .18s ease, color .18s ease;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled, textarea:disabled, select:disabled {
+  opacity: .45; cursor: not-allowed;
+}
+
+::selection { background: var(--accent-soft); }
+
+/* ---------- Marque ---------- */
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -.2px; }
+.brand .logo { width: 26px; height: 26px; flex: none; display: block; }
+.qn-icon {
+  width: 16px; height: 16px; display: inline-block; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; vertical-align: middle;
+}
+.menu button .qn-icon { width: 14px; height: 14px; }
+.pin .qn-icon, .pin-btn .qn-icon { width: 13px; height: 13px; }
+.brand small { font-size: 0.9rem; letter-spacing: 1.1px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--text); border-radius: var(--radius);
+  padding: 8px 12px; font-size: 1.15rem; font-weight: 600;
+  transition: border-color .15s, background .15s, color .15s;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent-strong); border-color: transparent; color: #fff; }
+.btn.primary:hover { filter: brightness(1.09); }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { border-color: var(--danger); background: var(--danger-soft); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--text); background: var(--soft); }
+.btn.small { padding: 5px 9px; font-size: 1.05rem; border-radius: 7px; }
+.btn svg, .icon-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.icon-btn {
+  width: 30px; height: 30px; display: grid; place-items: center; flex: none;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--muted);
+  transition: border-color .15s, color .15s;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--text); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+/* ---------- Champs ---------- */
+.field {
+  width: 100%; border: 1px solid var(--line); background: var(--field);
+  border-radius: var(--radius); padding: 9px 11px; outline: none; font-size: 1.25rem;
+  transition: border-color .15s;
+}
+.field:focus { border-color: var(--accent); }
+textarea.field { resize: none; line-height: 1.7; }
+select.field { appearance: auto; }
+
+.label { display: block; font-size: 0.95rem; font-weight: 700; letter-spacing: .8px; color: var(--muted); margin: 0 0 6px 2px; text-transform: uppercase; }
+
+/* ---------- Menu déroulant (trois points) ---------- */
+.menu {
+  position: absolute; z-index: 60; min-width: 218px;
+  padding: 7px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+}
+.menu.hidden { display: none; }
+.menu-caption { padding: 8px 10px 4px; font-size: 0.85rem; font-weight: 750; letter-spacing: 1.1px; color: var(--muted); }
+.menu button {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  border: 0; background: transparent; text-align: left;
+  padding: 8px 10px; border-radius: 7px; color: var(--text); font-size: 1.15rem;
+}
+.menu button:hover { background: var(--soft); }
+.menu button.danger { color: var(--danger); }
+.menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+
+/* ---------- Modale ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(8,10,16,.55); backdrop-filter: blur(2px);
+  display: grid; place-items: center; padding: 20px;
+  animation: fadeIn .14s ease;
+}
+.overlay.hidden { display: none; }
+/* Variante « douce » : fond moins opaque pour laisser voir l'interface
+   derrière la modale (utilisée par les Paramètres du popup). */
+.overlay.soft { background: rgba(8,10,16,.38); backdrop-filter: none; padding: 14px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  width: 100%; max-width: 400px; max-height: calc(100vh - 40px);
+  overflow: auto; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--shadow);
+  animation: popIn .16s ease;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 15px 18px 0; }
+.modal-head h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.2px; }
+.modal-body { padding: 14px 18px 4px; display: flex; flex-direction: column; gap: 13px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px 16px; }
+.modal-msg { margin: 0; font-size: 1.2rem; line-height: 1.6; color: var(--muted); }
+.modal-msg strong { color: var(--text); }
+
+/* ---------- Pastilles de couleur ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 7px; }
+.swatch {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent;
+  cursor: pointer; padding: 0; transition: transform .12s;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px currentColor; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; z-index: 200; bottom: 14px; left: 50%;
+  transform: translate(-50%, 10px);
+  background: var(--panel3); color: var(--text);
+  border: 1px solid var(--line);
+  padding: 9px 14px; border-radius: 9px; font-size: 1.1rem;
+  opacity: 0; pointer-events: none; transition: .18s ease;
+  max-width: 82vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Divers ---------- */
+.dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.empty-state { padding: 30px 14px; text-align: center; color: var(--muted); font-size: 1.15rem; line-height: 1.7; }
+.kbd-hint { font-size: 0.95rem; color: var(--muted); }
+.divider-v { width: 1px; align-self: stretch; background: var(--line); }
+
+/* Utilitaire générique de masquage */
+.hidden { display: none !important; }
+
+/* Tailles de police utilisateur (paramètres) : appliquées au corps ET
+   aux zones de texte des notes (effet visible immédiat). */
+
+
+/* Scrollbars discrètes */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }

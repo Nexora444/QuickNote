@@ -1,0 +1,4 @@
+/* Scale text through rem units and keep the user's browser font preference. */
+:root { font-size: 62.5%; }
+:root[data-font-size="small"] { font-size: 53.125%; }
+:root[data-font-size="large"] { font-size: 75%; }

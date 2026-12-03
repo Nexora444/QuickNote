@@ -1,0 +1,94 @@
+/* ============ QuickNote — Niveau 2 : gestion intermédiaire ============
+   Utilisée dans le popup agrandi (popup.html #managerView) et, en repli,
+   dans la page autonome manager.html. */
+body.manager { width: 100vw; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+.mg-header {
+  height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px 0 16px; background: var(--panel); border-bottom: 1px solid var(--line); gap: 8px;
+}
+.mg-header .brand { font-size: 1.25rem; }
+.mg-header .brand .logo { width: 24px; height: 24px; }
+.mg-actions { display: flex; align-items: center; gap: 7px; }
+
+.mg-body { flex: 1; display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 0; }
+
+/* --- Colonne gauche : catégories + liste --- */
+.mg-side { border-right: 1px solid var(--line); background: var(--panel2); display: flex; flex-direction: column; min-height: 0; }
+
+.mg-cats { flex: none; max-height: 37%; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
+.mg-sec-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 13px 7px; font-size: 0.9rem; font-weight: 750; letter-spacing: 1.1px; color: var(--muted);
+}
+.mg-sec-head button { border: 0; background: transparent; color: var(--accent-text); font-size: 1.5rem; line-height: 1; padding: 0 2px; }
+.mg-cat-list { overflow: auto; padding: 0 8px 9px; }
+.mg-cat {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  border: 0; background: transparent; border-radius: 8px;
+  padding: 7px 9px; font-size: 1.15rem; color: var(--muted); text-align: left;
+}
+.mg-cat:hover { background: var(--hover); color: var(--text); }
+.mg-cat.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 650; }
+.mg-cat .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-cat .ct { font-size: 0.95rem; opacity: .8; }
+.mg-cat .edit { opacity: 0; border: 0; background: transparent; color: var(--muted); padding: 2px; flex: none; }
+.mg-cat:hover .edit { opacity: 1; }
+.mg-cat .edit:hover { color: var(--text); }
+.mg-cat .edit svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.mg-notes { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.mg-tools { flex: none; padding: 10px 11px 8px; display: flex; flex-direction: column; gap: 7px; }
+.mg-search { position: relative; }
+.mg-search svg { position: absolute; left: 9px; top: 50%; translate: 0 -50%; width: 13px; height: 13px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+.mg-search input { padding-left: 29px; padding-top: 7px; padding-bottom: 7px; font-size: 1.15rem; }
+.mg-row2 { display: flex; gap: 7px; }
+.mg-row2 select { flex: 1; padding: 6px 8px; font-size: 1.1rem; }
+.mg-new { flex: none; }
+
+.mg-list { flex: 1; overflow: auto; padding: 2px 8px 12px; }
+.mg-note {
+  display: block; width: 100%; text-align: left; border: 1px solid transparent;
+  border-left: 2px solid var(--note-color, transparent);
+  background: transparent; border-radius: 8px; padding: 9px 10px; margin-bottom: 3px;
+}
+.mg-note:hover { background: var(--hover); }
+.mg-note.active { background: var(--accent-soft); border-color: var(--line); border-left-color: var(--note-color, var(--accent)); }
+.mg-note .t { display: flex; align-items: center; gap: 5px; font-size: 1.15rem; font-weight: 650; }
+.mg-note .t .pin { color: var(--accent-text); font-size: 0.9rem; }
+.mg-note .t span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-note .p { display: block; font-size: 1.1rem; color: var(--muted); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-note .d { display: block; font-size: 0.85rem; color: var(--muted); opacity: .7; margin-top: 3px; }
+
+/* --- Éditeur --- */
+.mg-editor { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.mg-ed-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 11px 16px; border-bottom: 1px solid var(--line);
+}
+.mg-ed-head .crumbs { font-size: 1rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-ed-head .crumbs b { color: var(--text); font-weight: 650; }
+.mg-ed-actions { display: flex; flex-wrap: wrap; gap: 6px; flex: none; max-width: 100%; }
+.mg-ed-actions select { padding: 6px 7px; font-size: 1.05rem; max-width: 108px; }
+.mg-ed-actions .btn { padding: 6px 9px; font-size: 1.05rem; }
+
+.mg-title {
+  flex: none; border: 0; outline: 0; background: transparent; color: var(--text);
+  font-size: 2.1rem; font-weight: 700; letter-spacing: -.4px; padding: 13px 18px 9px;
+}
+.mg-title::placeholder { color: var(--muted); opacity: .55; }
+
+.mg-meta { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 18px 11px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.mg-meta label { display: flex; align-items: center; gap: 6px; font-size: 1rem; color: var(--muted); }
+.mg-meta select { padding: 5px 7px; font-size: 1.05rem; }
+.mg-meta .pin-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 5px 8px; font-size: 1rem; color: var(--muted); }
+.mg-meta .pin-btn.on { color: var(--accent-text); background: var(--accent-soft); border-color: transparent; }
+.mg-meta .dates { margin-left: auto; font-size: 0.9rem; color: var(--muted); opacity: .8; }
+
+
+.mg-ed-foot {
+  flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 16px 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem;
+}
+
+.mg-empty { flex: 1; display: grid; place-items: center; color: var(--muted); font-size: 1.15rem; text-align: center; line-height: 1.8; padding: 20px; }

@@ -1,0 +1,11 @@
+body { margin: 3.2rem auto; max-width: 760px; padding: 0 2.4rem; color: #242637; font: 1.6rem/1.6 system-ui, sans-serif; }
+header { padding-bottom: 1.6rem; border-bottom: 1px solid #ddd; }
+button { font: inherit; padding: .8rem 1.28rem; }
+article { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; font: inherit; }
+@media print {
+  :root, :root[data-font-size] { font-size: 62.5%; }
+  header { display: none; }
+  body { margin: 0; padding: 0; }
+  article + article { break-before: page; }
+}
