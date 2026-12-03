@@ -1,38 +1,38 @@
 # QuickNote
 
-QuickNote permet de saisir une idée depuis la barre d’outils du navigateur, puis de la retrouver et de la mettre en forme dans un espace plus grand. Les notes sont conservées dans le profil du navigateur.
+QuickNote lets you capture an idea from your browser toolbar, then find and format it in a larger workspace. Your notes are stored in your browser profile.
 
 ## Installation
 
-1. Dans **Releases**, télécharge `QuickNote-6.0.4.zip` et extrais le dossier **QuickNote** à un emplacement que tu peux conserver.
-2. Ouvre la page des extensions de ton navigateur Chromium (par exemple `chrome://extensions`), puis active le **Mode développeur**.
-3. Clique sur **Charger l’extension non empaquetée** et sélectionne le dossier contenant `manifest.json`. Épingle QuickNote pour accéder à la saisie rapide.
+1. In **Releases**, download `QuickNote-6.0.4.zip` and extract the **QuickNote** folder to a location where you can keep it.
+2. Open your Chromium browser’s extensions page (for example, `chrome://extensions`), then enable **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`. Pin QuickNote to your toolbar for quick access.
 
-Le ZIP contient l’extension compilée. Node.js est uniquement nécessaire pour travailler sur les sources. Pour mettre à jour une installation, sauvegarde tes notes, conserve le même profil et le même chemin de dossier, remplace les fichiers puis clique sur **Recharger**.
+The ZIP contains the built extension. Node.js is only required when working with the source code. To update an existing installation, back up your notes, keep the same browser profile and folder path, replace the files, then click **Reload**.
 
-## Prendre et organiser des notes
+## Taking and organizing notes
 
-- **Popup rapide** — écris ton brouillon et enregistre la note. Le sélecteur de catégorie apparaît dès que tu as créé ta première catégorie.
-- **Gestionnaire** — retrouve une note, crée tes catégories et utilise la barre d’édition pour ajouter des titres, des listes ou des liens.
-- **Tableau de bord** — organise tes notes, exporte une sélection et retrouve les éléments supprimés dans la corbeille.
+- **Quick popup** — write a draft and save it as a note. The category selector appears as soon as you create your first category.
+- **Manager** — find a note, create categories, and use the formatting toolbar to add headings, lists, or links.
+- **Dashboard** — organize your notes, export a selection, and recover deleted items from the trash.
 
-Au premier lancement, choisis l’anglais, le français ou l’espagnol. Dans les paramètres, tu peux ensuite changer de langue, de thème, de couleur d’accent et de taille de texte, régler le tri ou activer le compteur de mots et la correction orthographique du navigateur.
+On first launch, choose English, French, or Spanish. In Settings, you can change the language, theme, accent color, and text size, adjust the sort order, or enable the word count and your browser’s spell checker.
 
-## Sauvegarder et transférer
+## Backing up and transferring notes
 
-Pour transférer quelques notes dans un autre profil, sélectionne-les dans le tableau de bord, exporte-les en **.qnbak**, puis ouvre **Importer** dans le profil de destination. Choisis le fichier, sélectionne **Fusionner** et confirme. Les catégories et la mise en forme accompagnent les notes. En cas de conflit, l’option pour ignorer laisse de côté les notes dont l’identifiant existe déjà.
+To transfer a few notes to another browser profile, select them in the dashboard, export them as **.qnbak**, then open **Import** in the destination profile. Choose the file, select **Merge**, and confirm. Categories and formatting are transferred along with the notes. If there are conflicts, the skip option leaves out incoming notes whose IDs already exist in the destination.
 
-Pour copier toute la bibliothèque, utilise **Sauvegarder**. La sauvegarde complète inclut également la corbeille, le brouillon, le thème et les préférences. **Restaurer la bibliothèque** remplace les données du profil après confirmation. Garde une copie externe avant de désinstaller QuickNote. Les fichiers de sauvegarde sont lisibles en clair.
+To copy the entire library, use **Back up**. A full backup also includes the trash, draft, theme, and preferences. **Restore library** replaces the data in the current profile after confirmation. Keep a copy outside your browser profile before uninstalling QuickNote. Backup files are readable in plain text.
 
-Pour partager une note à lire, le tableau de bord propose aussi les formats PDF, HTML, Markdown, TXT, RTF, CSV, XML et JSON. Pour conserver une note éditable avec ses catégories, privilégie le format .qnbak. Si le PDF nécessite une police du système, QuickNote propose un aperçu à imprimer.
+To share a note for reading, the dashboard also offers PDF, HTML, Markdown, TXT, RTF, CSV, XML, and JSON exports. To keep a note editable along with its categories, use the .qnbak format. If the PDF needs a system font, QuickNote offers a print preview.
 
-## Confidentialité
+## Privacy
 
-QuickNote stocke les notes dans IndexedDB et ne demande aucun compte. L’extension ne comporte pas de télémétrie ni de synchronisation distante. Sa seule permission déclarée est `storage`, utilisée notamment pour la récupération de données et l’aperçu PDF. Les liens que tu choisis d’ouvrir dans un document exporté mènent à leurs sites respectifs.
+QuickNote stores notes in IndexedDB and requires no account. The extension includes no telemetry or remote synchronization. Its only declared permission is `storage`, which is used for tasks such as data recovery and PDF preview. Links you choose to open from an exported document take you to their respective websites.
 
-## Développement
+## Development
 
-Depuis la racine du dépôt, avec Node.js 22 et npm :
+From the repository root, using Node.js 22 and npm:
 
 ```sh
 npm ci
@@ -40,8 +40,8 @@ npm run build
 npm test
 ```
 
-Charge ensuite `extension/` comme extension non empaquetée. Ce dossier contient le manifeste, les trois interfaces et le service worker. Les entrées de compilation de l’éditeur et du moteur PDF sont dans `src/`. Les tests sont dans `tests/`.
+Then load `extension/` as an unpacked extension. This folder contains the manifest, the three interfaces, and the service worker. The editor and PDF engine build entry points are in `src/`. The tests are in `tests/`.
 
-## Licence
+## License
 
-QuickNote est développé par **Nexora 444** et distribué sous licence MIT (voir `LICENSE`). Les notices des bibliothèques et des polices figurent dans `extension/licenses/` et à côté du module PDF. Dans le ZIP installable, ces fichiers se trouvent directement sous `QuickNote/`.
+QuickNote is developed by **Nexora 444** and distributed under the MIT license (see `LICENSE`). Library and font notices are available in `extension/licenses/` and alongside the PDF module. In the installable ZIP, these files are located under `QuickNote/`.
