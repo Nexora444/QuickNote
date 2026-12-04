@@ -4,7 +4,7 @@ QuickNote lets you capture an idea from your browser toolbar, then find and form
 
 ## Installation
 
-1. In **Releases**, download `QuickNote-6.0.4.zip` and extract the **QuickNote** folder to a location where you can keep it.
+1. In [Releases](https://github.com/Nexora444/QuickNote/releases/latest), download `QuickNote-6.0.4.zip` and extract the **QuickNote** folder to a location where you can keep it.
 2. Open your Chromium browser’s extensions page (for example, `chrome://extensions`), then enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`. Pin QuickNote to your toolbar for quick access.
 
