@@ -52,7 +52,7 @@ test("Le popup, le gestionnaire et le tableau de bord utilisent la même bibliot
     window.structuredClone = structuredClone;
     window.chrome = {
       runtime: {
-        getManifest: () => ({ version: "6.0.4" }),
+        getManifest: () => ({ version: "6.0.5" }),
         onMessage: { addListener: listener => views.add(listener) },
         sendMessage: message => new Promise(resolve => {
           assert.equal(receive(structuredClone(message), { id: "local" }, resolve), true);
@@ -150,7 +150,7 @@ test("Le popup, le gestionnaire et le tableau de bord utilisent la même bibliot
   assert.equal((await repo.read()).settings.accent, "bleu");
   assert.equal($(popup, "draft").spellcheck, false);
   $(popup, "mAbout").click();
-  assert.match(popup.document.querySelector(".modal-body").textContent, /6\.0\.4.*Nexora444/);
+  assert.match(popup.document.querySelector(".modal-body").textContent, /6\.0\.5.*Nexora444/);
   clickModal(popup, "Fermer");
 
   const draft = $(popup, "draft");

@@ -1,3 +1,4 @@
+import { extensionApi } from "./webextension.mjs";
 import { t, noteStats } from "./i18n.mjs";
 import "./manager.js";
 /* ============ QuickNote — Niveau 1 : popup rapide ============
@@ -138,7 +139,7 @@ import "./manager.js";
       closeMenu();
       await NL.modal({
         title: "QuickNote",
-        body: `<p class="modal-msg">${t("Version")} ${NL.esc(chrome.runtime.getManifest().version)}</p><p class="modal-msg">${t("Développé par")} <strong>Nexora444</strong>.</p>`,
+        body: `<p class="modal-msg">${t("Version")} ${NL.esc(extensionApi.runtime.getManifest().version)}</p><p class="modal-msg">${t("Développé par")} <strong>Nexora444</strong>.</p>`,
         actions: [{ label: t("Fermer"), value: null, className: "primary" }]
       });
     });

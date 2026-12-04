@@ -1,3 +1,4 @@
+import { extensionApi } from "./webextension.mjs";
 import { t, noteStats, counted, translatedError } from "./i18n.mjs";
 import { mountNoteEditor } from "./note-editor.mjs";
 import "./core.js";
@@ -498,7 +499,7 @@ import { MAX_BACKUP_BYTES } from "./model.mjs";
       closeMenu();
       await NL.modal({
         title: "QuickNote",
-        body: `<p class="modal-msg">${t("Version")} ${NL.esc(chrome.runtime.getManifest().version)}</p><p class="modal-msg">${t("Développé par")} <strong>Nexora444</strong>.</p>`,
+        body: `<p class="modal-msg">${t("Version")} ${NL.esc(extensionApi.runtime.getManifest().version)}</p><p class="modal-msg">${t("Développé par")} <strong>Nexora444</strong>.</p>`,
         actions: [{ label: t("Fermer"), value: null, className: "primary" }]
       });
     });

@@ -1,3 +1,4 @@
+import { extensionApi } from "./webextension.mjs";
 import { t, noteStats } from "./i18n.mjs";
 import { mountNoteEditor } from "./note-editor.mjs";
 import "./core.js";
@@ -277,8 +278,8 @@ import "./core.js";
       NL.openDashboard();
       if (document.body.classList.contains("popup")) { window.close(); return; }
       try {
-        const t = await chrome.tabs.getCurrent();
-        if (t && t.id != null) await chrome.tabs.remove(t.id);
+        const t = await extensionApi.tabs.getCurrent();
+        if (t && t.id != null) await extensionApi.tabs.remove(t.id);
       } catch (_) { /* l'onglet reste ouvert si la fermeture est refusée */ }
     });
 

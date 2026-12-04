@@ -1,3 +1,4 @@
+import { extensionApi } from "./webextension.mjs";
 import { t, applyPageLanguage, languages, locale, setLanguage, translatedError, validLanguage } from "./i18n.mjs";
 import { icon } from "./icon.mjs";
 import { plainRTF } from "./rtf.mjs";
@@ -107,7 +108,7 @@ import { renderRichHTML, renderRichMarkdown } from "./export-rich.mjs";
   let settingsPreview;
 
   async function request(kind, action) {
-    const response = await chrome.runtime.sendMessage({ quicknote: true, kind, action });
+    const response = await extensionApi.runtime.sendMessage({ quicknote: true, kind, action });
     if (!response?.ok) throw new Error(response?.error ?? "Service de stockage indisponible.");
     return response;
   }
@@ -256,7 +257,7 @@ import { renderRichHTML, renderRichMarkdown } from "./export-rich.mjs";
     return initTask;
   }
 
-  chrome.runtime.onMessage.addListener(message => {
+  extensionApi.runtime.onMessage.addListener(message => {
     if (state.ready && message?.quicknoteChanged > state.revision) void refresh();
   });
   window.addEventListener("focus", () => { if (state.ready) void refresh(); });
@@ -645,8 +646,8 @@ import { renderRichHTML, renderRichMarkdown } from "./export-rich.mjs";
   }
 
   /* ---------------- Ouverture des niveaux ---------------- */
-  const openManager = () => chrome.tabs.create({ url: chrome.runtime.getURL("manager.html") });
-  const openDashboard = id => chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") +
+  const openManager = () => extensionApi.tabs.create({ url: extensionApi.runtime.getURL("manager.html") });
+  const openDashboard = id => extensionApi.tabs.create({ url: extensionApi.runtime.getURL("dashboard.html") +
     (typeof id === "string" ? `?note=${encodeURIComponent(id)}` : "") });
 
   /* Exports lisibles et sauvegarde native versionnée. */
@@ -701,12 +702,12 @@ import { renderRichHTML, renderRichMarkdown } from "./export-rich.mjs";
       try {
         const id = uid();
         const key = "quicknote-print:" + id;
-        await chrome.storage.session.set({ [key]: notes.map(n => ({ title: n.title, body: n.body, rich: n.rich ?? null })) });
+        await extensionApi.storage.session.set({ [key]: notes.map(n => ({ title: n.title, body: n.body, rich: n.rich ?? null })) });
         try {
           const params = new URLSearchParams({ id, lang: locale(), size: state.settings.fontSize ?? "medium" });
-          await chrome.tabs.create({ url: `${chrome.runtime.getURL("print.html")}?${params}` });
+          await extensionApi.tabs.create({ url: `${extensionApi.runtime.getURL("print.html")}?${params}` });
         } catch (openError) {
-          await chrome.storage.session.remove(key);
+          await extensionApi.storage.session.remove(key);
           throw openError;
         }
       } catch (printError) { toast(t("Impossible d’ouvrir l’aperçu : ") + translatedError(printError)); }

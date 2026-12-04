@@ -4,11 +4,21 @@ QuickNote lets you capture an idea from your browser toolbar, then find and form
 
 ## Installation
 
-1. In [Releases](https://github.com/Nexora444/QuickNote/releases/latest), download `QuickNote-6.0.4.zip` and extract the **QuickNote** folder to a location where you can keep it.
-2. Open your Chromium browser’s extensions page (for example, `chrome://extensions`), then enable **Developer mode**.
-3. Click **Load unpacked** and select the folder containing `manifest.json`. Pin QuickNote to your toolbar for quick access.
+Download `QuickNote-6.0.5.zip` from [Releases](https://github.com/Nexora444/QuickNote/releases/latest) and extract the **QuickNote** folder somewhere you can keep it. The ZIP is ready to load.
 
-The ZIP contains the built extension. Node.js is only required when working with the source code. To update an existing installation, back up your notes, keep the same browser profile and folder path, replace the files, then click **Reload**.
+| Browser | How to load QuickNote |
+| --- | --- |
+| Google Chrome 121+ | Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the extracted **QuickNote** folder. |
+| Brave (Chromium 121+) | Open `brave://extensions`, enable **Developer mode**, click **Load unpacked**, and select the extracted **QuickNote** folder. |
+| Firefox 121+ | Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `manifest.json` in the extracted **QuickNote** folder. |
+
+Firefox removes temporary add-ons when it restarts. A permanent installation on regular Firefox requires a Mozilla-signed add-on. Back up your notes to a `.qnbak` file before closing Firefox or unloading a temporary installation.
+
+### Updating an existing installation
+
+Export a full `.qnbak` backup first. On Chrome and Brave, keep the same browser profile and installation folder, copy in the new files, then click **Reload** on the extensions page. On Firefox, reload from `about:debugging` if the installation is still active, or load the new version and restore your backup if your notes are missing. Use a backup when switching browsers or profiles.
+
+For data from Notes Local 5, use a legacy JSON export and import it into QuickNote. An in-place upgrade can read legacy local storage only when the old data is accessible under the same extension identity and browser profile.
 
 ## Taking and organizing notes
 

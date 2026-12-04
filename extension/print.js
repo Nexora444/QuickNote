@@ -1,3 +1,4 @@
+import { extensionApi } from "./webextension.mjs";
 import { t, setLanguage, applyPageLanguage, translatedError } from "./i18n.mjs";
 import { renderRichHTML } from "./export-rich.mjs";
 
@@ -12,9 +13,9 @@ try {
   const id = params.get("id");
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Aucune note à imprimer.");
   const key = "quicknote-print:" + id;
-  const notes = (await chrome.storage.session.get(key))[key];
+  const notes = (await extensionApi.storage.session.get(key))[key];
   if (!Array.isArray(notes)) throw new Error("Aucune note à imprimer.");
-  await chrome.storage.session.remove(key);
+  await extensionApi.storage.session.remove(key);
   for (const note of notes) {
     const article = document.createElement("article");
     const title = document.createElement("h1");
